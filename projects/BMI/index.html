@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <a href="../../index.html#projects" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+
+    <div class="container">
+        <h1>BMI Calculator</h1>
+        <p class="subtitle">Calculate your Body Mass Index</p>
+
+        <form id="bmiForm">
+            <div class="input-group">
+                <label for="age">Age</label>
+                <div class="input-wrapper">
+                    <input type="number" id="age" placeholder="Enter your age" min="1" max="120" required>
+                    <span class="unit">years</span>
+                </div>
+                <span class="error-message" id="ageError">Please enter a valid age</span>
+            </div>
+
+            <div class="input-group">
+                <label>Gender</label>
+                <div class="gender-options">
+                    <button type="button" class="gender-btn" data-gender="male">
+                        <i class="fas fa-mars"></i> Male
+                    </button>
+                    <button type="button" class="gender-btn" data-gender="female">
+                        <i class="fas fa-venus"></i> Female
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="height">Height</label>
+                <div class="input-wrapper">
+                    <input type="number" id="height" placeholder="Enter your height" min="1" step="0.1" required>
+                    <span class="unit">cm</span>
+                </div>
+                <span class="error-message" id="heightError">Please enter a valid height</span>
+            </div>
+
+            <div class="input-group">
+                <label for="weight">Weight</label>
+                <div class="input-wrapper">
+                    <input type="number" id="weight" placeholder="Enter your weight" min="1" step="0.1" required>
+                    <span class="unit">kg</span>
+                </div>
+                <span class="error-message" id="weightError">Please enter a valid weight</span>
+            </div>
+
+            <button type="submit" class="calculate-btn">
+                Calculate BMI
+            </button>
+        </form>
+
+        <div class="result-container" id="resultContainer">
+            <div class="bmi-score" id="bmiScore">0.0</div>
+            <div class="bmi-category" id="bmiCategory">Category</div>
+            <div class="bmi-description" id="bmiDescription">Description</div>
+            <div class="bmi-range" id="bmiRange">Range</div>
+        </div>
+
+        <div class="info-section">
+            <h3><i class="fas fa-info-circle"></i> BMI Categories</h3>
+            <ul class="info-list">
+                <li><strong>Underweight:</strong> BMI less than 18.5</li>
+                <li><strong>Normal weight:</strong> BMI 18.5 - 24.9</li>
+                <li><strong>Overweight:</strong> BMI 25 - 29.9</li>
+                <li><strong>Obese:</strong> BMI 30 or greater</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let selectedGender = null;
+
+        // Gender selection
+        const genderButtons = document.querySelectorAll('.gender-btn');
+        genderButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                genderButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedGender = btn.dataset.gender;
+            });
+        });
+
+        // Form submission
+        const bmiForm = document.getElementById('bmiForm');
+        bmiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateBMI();
+        });
+
+        function calculateBMI() {
+            // Get values
+            const age = parseFloat(document.getElementById('age').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(msg => msg.classList.remove('show'));
+            document.querySelectorAll('input').forEach(input => input.classList.remove('error'));
+
+            // Validation
+            let hasError = false;
+
+            if (!age || age < 1 || age > 120) {
+                document.getElementById('age').classList.add('error');
+                document.getElementById('ageError').classList.add('show');
+                hasError = true;
+            }
+
+            if (!height || height < 1) {
+                document.getElementById('height').classList.add('error');
+                document.getElementById('heightError').classList.add('show');
+                hasError = true;
+            }
+
+            if (!weight || weight < 1) {
+                document.getElementById('weight').classList.add('error');
+                document.getElementById('weightError').classList.add('show');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // Calculate BMI
+            const heightInMeters = height / 100;
+            const bmi = weight / (heightInMeters * heightInMeters);
+
+            // Display result
+            displayResult(bmi, age, selectedGender);
+        }
+
+        function displayResult(bmi, age, gender) {
+            const resultContainer = document.getElementById('resultContainer');
+            const bmiScore = document.getElementById('bmiScore');
+            const bmiCategory = document.getElementById('bmiCategory');
+            const bmiDescription = document.getElementById('bmiDescription');
+            const bmiRange = document.getElementById('bmiRange');
+
+            // Set BMI score
+            bmiScore.textContent = bmi.toFixed(1);
+
+            // Determine category
+            let category, description, range, categoryClass;
+
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                description = 'You are below the healthy weight range. Consider consulting with a healthcare provider about healthy weight gain strategies.';
+                range = 'BMI < 18.5';
+                categoryClass = 'underweight';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = 'Normal Weight';
+                description = 'Congratulations! You are within the healthy weight range. Maintain your current lifestyle and healthy habits.';
+                range = 'BMI 18.5 - 24.9';
+                categoryClass = 'normal';
+            } else if (bmi >= 25 && bmi < 30) {
+                category = 'Overweight';
+                description = 'You are above the healthy weight range. Consider adopting a balanced diet and regular exercise routine.';
+                range = 'BMI 25 - 29.9';
+                categoryClass = 'overweight';
+            } else {
+                category = 'Obese';
+                description = 'You are significantly above the healthy weight range. We strongly recommend consulting with a healthcare provider.';
+                range = 'BMI ≥ 30';
+                categoryClass = 'obese';
+            }
+
+            // Update content
+            bmiCategory.textContent = category;
+            bmiDescription.textContent = description;
+            bmiRange.textContent = range;
+
+            // Update class
+            resultContainer.className = 'result-container show ' + categoryClass;
+
+            // Scroll to result
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Input validation - only allow numbers
+        const numberInputs = document.querySelectorAll('input[type="number"]');
+        numberInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                input.classList.remove('error');
+                const errorId = input.id + 'Error';
+                document.getElementById(errorId)?.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

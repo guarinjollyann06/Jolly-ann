@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Dark Mode Toggle</title>
+
+</head>
+
+<body>
+<div class="container">
+  <h1>Jolly-Ann Guarin</h1>
+  <p>Experience the perfect blend of light and dark</p>
+  <div class="image-container">
+    <img src="../../pics/pic1.jpg" alt="Styled Image">
+  </div>
+  <button onclick="toggleDarkMode()">Toggle Mode</button>
+</div>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    
+    // Save preference to localStorage
+    const isDarkMode = document.body.classList.contains("dark-mode");
+    localStorage.setItem("darkMode", isDarkMode);
+  }
+
+  // Load saved preference on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedMode = localStorage.getItem("darkMode");
+    if (savedMode === "true") {
+      document.body.classList.add("dark-mode");
+    }
+  });
+</script>
+</body>
+
+</html>

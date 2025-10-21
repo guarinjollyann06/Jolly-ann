@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>My Profile - Jolly-Ann Guarin</title>
+  
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <img src="../../pics/pic1.jpg" alt="Guarin">
+    <h1>Jolly-Ann Guarin</h1>
+    <p>DIT - 3RD YEAR  </p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('contact')">Contact</button>
+  </nav>
+
+  <!-- Main -->
+  <div class="container">
+    <!-- Sidebar -->
+    <aside>
+      <h2>Info</h2>
+      <p><strong>Status:</strong> Student</p>
+      <p><strong>Location:</strong> 📍 Philippines</p>
+    </aside>
+
+    <!-- Sections -->
+    <section id="home" class="content-section active">
+      <h2>Hello</h2>
+      <p>I am jolly studying information technology who is eager to learn amd improve myself.</p>
+     
+      <h3>Skills</h3>
+      <div class="skills">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">MYSQL</span>
+      </div>
+
+      <p class="quote">"It is never too late to be what you might have been."</p>
+    </section>
+
+    <section id="about" class="content-section">
+      <h2>About Me</h2>
+      <p>
+         I am IT STUDENT focus on your relevant skills, experience, and how you contribute to the field.
+      </p>
+
+      <h3>Team Member</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jolly Ann</td>
+            <td>Leader</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact" class="content-section">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:Jolly-ann@gmail.com">Jolly-ann@gmail.com</a></p>
+      <p>Phone: 0956-186-7038</p>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Jolly-Ann Guarin | 
+      <a href="#">LinkedIn</a> | 
+      <a href="#">GitHub</a>
+    </p>
+  </footer>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
